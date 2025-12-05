@@ -1,0 +1,30 @@
+<!-- src/main/resources/templates/upload.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bookmark to Footnote Converter</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-group { margin: 20px 0; }
+        input[type="file"] { padding: 8px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .error { color: red; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h2>📎 Convert Word Bookmarks to Footnotes</h2>
+    <form th:action="@{/convert}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="file">Select your Word XML file (.xml):</label><br/>
+            <input type="file" id="file" name="file" accept=".xml" required />
+        </div>
+        <button type="submit">Convert & Download</button>
+    </form>
+
+    <!-- Optional: Show error if redirected back (not used in this flow, but safe) -->
+    <div th:if="${param.error}" class="error">
+        Error: <span th:text="${param.error[0]}"></span>
+    </div>
+</body>
+</html>

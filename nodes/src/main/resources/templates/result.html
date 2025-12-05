@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversion Complete</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .success { color: green; margin: 20px 0; }
+        a { display: inline-block; margin-top: 10px; padding: 10px 20px; background: #28a745; color: white; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h2>✅ Conversion Successful!</h2>
+    <p class="success">Your file has been converted.</p>
+    <a th:href="@{/download(fileName=${fileName})}" 
+       th:onclick="'sessionStorage.setItem(\'outputBytes\', \'' + ${#strings.replace(new String(outputBytes, 'UTF-8'), '\'', '\\\'')} + '\');'">
+        Download Converted File
+    </a>
+
+    <!-- Simpler alternative: redirect to download with session (but session storage of bytes is tricky in HTML) -->
+    <!-- So better: store outputBytes in session in controller (as shown above) -->
+</body>
+</html>
